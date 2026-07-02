@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #16243b;
+  --gold: #b08d57;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-navy font-sans antialiased;
+}
+
+/* Headings use the elegant serif by default */
+h1, h2, h3, .font-display {
+  @apply font-serif;
+}
+
+/* Small uppercase label used for eyebrow text */
+.eyebrow {
+  @apply uppercase tracking-luxe text-xs font-sans text-gold;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center px-7 py-3 text-sm uppercase tracking-[0.18em]
+         transition-colors duration-300 cursor-pointer;
+}
+.btn-solid {
+  @apply btn bg-navy text-white hover:bg-gold;
+}
+.btn-gold {
+  @apply btn bg-gold text-white hover:bg-navy;
+}
+.btn-outline {
+  @apply btn border border-white text-white hover:bg-white hover:text-navy;
+}
+.btn-outline-navy {
+  @apply btn border border-navy text-navy hover:bg-navy hover:text-white;
+}
+
+/* Reveal-on-scroll (used by components/Reveal.jsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
