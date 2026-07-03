@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
@@ -15,6 +16,20 @@ const values = [
   ["Transparency", "Clear budgets, clear timelines, clear communication."],
   ["Partnership", "We take on a limited number of homes to give each our full attention."],
   ["Longevity", "Homes designed to feel timeless and perform for decades — built to last."],
+];
+
+// Featured in the "Areas We Serve" blurb near the bottom of this page (local
+// SEO). The dedicated /areas-we-serve page lists a couple of additional
+// communities (Mercer Island, Redmond) — this is the shorter highlight set.
+const aboutAreas = [
+  "Seattle",
+  "Bellevue",
+  "Kirkland",
+  "Renton",
+  "Kent",
+  "Newcastle",
+  "Issaquah",
+  "Sammamish",
 ];
 
 export default function AboutPage() {
@@ -63,6 +78,38 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* Areas We Serve — local SEO, kept subtle, readable, and never hidden */}
+      <section className="border-t border-navy/10 py-14 md:py-16">
+        <Container className="max-w-3xl text-center">
+          <Reveal>
+            <p className="eyebrow mb-3">Areas We Serve</p>
+            <h2 className="font-serif text-2xl md:text-3xl text-navy">
+              A Custom Home Builder Serving the Greater Seattle Area
+            </h2>
+            <p className="mt-5 text-navy/75 leading-relaxed">
+              JT Homes builds luxury custom homes throughout the Greater Seattle Area, including Seattle,
+              Bellevue, Kirkland, Renton, Kent, Newcastle, Issaquah, Sammamish, and surrounding Eastside
+              communities. Our team brings over two decades of family construction experience to
+              high-end new construction, custom homes, and select residential projects across the
+              region.
+            </p>
+
+            <p className="mt-6 text-sm uppercase tracking-wide text-navy/60">
+              {aboutAreas.join("  ·  ")}
+            </p>
+
+            <p className="mt-6">
+              <Link
+                href="/areas-we-serve"
+                className="text-sm text-gold transition-colors hover:text-navy underline underline-offset-4"
+              >
+                View all areas we serve →
+              </Link>
+            </p>
+          </Reveal>
         </Container>
       </section>
 
